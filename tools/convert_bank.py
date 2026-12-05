@@ -1,1 +1,54 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJGZXRjaCB5b3VyOThrJ3MgU3Rhc2ggQmFuayBvdmVycmlkZSBhbmQgY29udmVydCBpdCB0byBhbiBFZ2VybiBtb2R1bGUgKGJhbmstYWRzLnlhbWwpLiIiIgppbXBvcnQgcmUsIHN5cywgdXJsbGliLnJlcXVlc3QKaW1wb3J0IHlhbWwKClNSQyA9ICdodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20veW91cjk4ay9SdWxlLUh1Yi9tYWluL1N0YXNoL0Jhbmsuc3RvdmVycmlkZScKT1VUID0gJ2JhbmstYWRzLnlhbWwnCgpyYXcgPSB1cmxsaWIucmVxdWVzdC51cmxvcGVuKFNSQywgdGltZW91dD02MCkucmVhZCgpLmRlY29kZSgndXRmLTgnKQpzcmMgPSB5YW1sLnNhZmVfbG9hZChyYXcpCmh0dHAgPSBzcmMuZ2V0KCdodHRwJywge30pCgpydWxlcyA9IFtdCmZvciByIGluIHNyYy5nZXQoJ3J1bGVzJywgW10pOgogICAgcCA9IHIuc3BsaXQoJywnKQogICAgaWYgcFswXSA9PSAnRE9NQUlOJzoKICAgICAgICBydWxlcy5hcHBlbmQoeydkb21haW4nOiB7J21hdGNoJzogcFsxXSwgJ3BvbGljeSc6IHBbMl19fSkKCm1hcF9sb2NhbHMgPSBbXQpmb3IgbSBpbiBodHRwLmdldCgnbW9jaycsIFtdKToKICAgIGUgPSB7J21hdGNoJzogbVsnbWF0Y2gnXSwgJ3N0YXR1c19jb2RlJzogbVsnc3RhdHVzLWNvZGUnXX0KICAgIGlmIG0uZ2V0KCdoZWFkZXJzJyk6CiAgICAgICAgZVsnaGVhZGVycyddID0gbVsnaGVhZGVycyddCiAgICBlWydib2R5J10gPSBtWyd0ZXh0J10gaWYgbS5nZXQoJ3RleHQnKSBpcyBub3QgTm9uZSBlbHNlICcnCiAgICBtYXBfbG9jYWxzLmFwcGVuZChlKQoKYm9keV9yZXdyaXRlcyA9IFtdCmZvciBzIGluIGh0dHAuZ2V0KCdib2R5LXJld3JpdGUnLCBbXSk6CiAgICBtYXRjaCwganEgPSBzLnNwbGl0KCcgcmVzcG9uc2UtanEgJywgMSkKICAgIGpxID0ganEucmVwbGFjZSgnJHthcmdzLmNsZWFuX2JhbmtfYm9keX0nLCAne3t7Y2xlYW5fYmFua19ib2R5fX19JykKICAgIGJvZHlfcmV3cml0ZXMuYXBwZW5kKHsncmVzcG9uc2VfanEnOiB7J21hdGNoJzogbWF0Y2gsICdmaWx0ZXInOiBqcX19KQoKaG9zdHMgPSBbXQpmb3IgaCBpbiBodHRwLmdldCgnbWl0bScsIFtdKToKICAgIGhoID0gcmUuc3ViKHInOlxkKyQnLCAnJywgaCkKICAgIGlmIGhoIG5vdCBpbiBob3N0czoKICAgICAgICBob3N0cy5hcHBlbmQoaGgpCgpvdXQgPSB7CiAgICAnbmFtZSc6IHNyY1snbmFtZSddLAogICAgJ2Rlc2NyaXB0aW9uJzogc3JjWydkZXNjJ10sCiAgICAnYXV0aG9yJzogc3JjWydhdXRob3InXSwKICAgICdob21lcGFnZSc6IFNSQywKICAgICdtYW51YWwnOiBzcmNbJ2hvbWVwYWdlJ10sCiAgICAnaWNvbic6IHNyY1snaWNvbiddLAogICAgJ2NvbXBhdF9hcmd1bWVudHMnOiB7J2NsZWFuX2JhbmtfYm9keSc6IFRydWV9LAogICAgJ3J1bGVzJzogcnVsZXMsCiAgICAnbWFwX2xvY2Fscyc6IG1hcF9sb2NhbHMsCiAgICAnYm9keV9yZXdyaXRlcyc6IGJvZHlfcmV3cml0ZXMsCiAgICAnbWl0bSc6IHsnaG9zdG5hbWVzJzogaG9zdHN9LAp9CndpdGggb3BlbihPVVQsICd3JywgZW5jb2Rpbmc9J3V0Zi04JykgYXMgZjoKICAgIHlhbWwuc2FmZV9kdW1wKG91dCwgZiwgYWxsb3dfdW5pY29kZT1UcnVlLCBzb3J0X2tleXM9RmFsc2UsIHdpZHRoPTEwMDAwMCkKcHJpbnQoZid3cm90ZSB7T1VUfToge2xlbihydWxlcyl9IHJ1bGVzLCB7bGVuKG1hcF9sb2NhbHMpfSBtYXBfbG9jYWxzLCB7bGVuKGJvZHlfcmV3cml0ZXMpfSBib2R5X3Jld3JpdGVzLCB7bGVuKGhvc3RzKX0gbWl0bSBob3N0cycpCg==
+#!/usr/bin/env python3
+"""Fetch your98k's Stash Bank override and convert it to an Egern module (bank-ads.yaml)."""
+import re, sys, urllib.request
+import yaml
+
+SRC = 'https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Bank.stoverride'
+OUT = 'bank-ads.yaml'
+
+raw = urllib.request.urlopen(SRC, timeout=60).read().decode('utf-8')
+src = yaml.safe_load(raw)
+http = src.get('http', {})
+
+rules = []
+for r in src.get('rules', []):
+    p = r.split(',')
+    if p[0] == 'DOMAIN':
+        rules.append({'domain': {'match': p[1], 'policy': p[2]}})
+
+map_locals = []
+for m in http.get('mock', []):
+    e = {'match': m['match'], 'status_code': m['status-code']}
+    if m.get('headers'):
+        e['headers'] = m['headers']
+    e['body'] = m['text'] if m.get('text') is not None else ''
+    map_locals.append(e)
+
+body_rewrites = []
+for s in http.get('body-rewrite', []):
+    match, jq = s.split(' response-jq ', 1)
+    jq = jq.replace('${args.clean_bank_body}', '{{{clean_bank_body}}}')
+    body_rewrites.append({'response_jq': {'match': match, 'filter': jq}})
+
+hosts = []
+for h in http.get('mitm', []):
+    hh = re.sub(r':\d+$', '', h)
+    if hh not in hosts:
+        hosts.append(hh)
+
+out = {
+    'name': src['name'],
+    'description': src['desc'],
+    'author': src['author'],
+    'homepage': SRC,
+    'manual': src['homepage'],
+    'icon': src['icon'],
+    'compat_arguments': {'clean_bank_body': True},
+    'rules': rules,
+    'map_locals': map_locals,
+    'body_rewrites': body_rewrites,
+    'mitm': {'hostnames': hosts},
+}
+with open(OUT, 'w', encoding='utf-8') as f:
+    yaml.safe_dump(out, f, allow_unicode=True, sort_keys=False, width=100000)
+print(f'wrote {OUT}: {len(rules)} rules, {len(map_locals)} map_locals, {len(body_rewrites)} body_rewrites, {len(hosts)} mitm hosts')
