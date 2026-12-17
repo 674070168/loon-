@@ -5,7 +5,7 @@ src=re.sub(r'cdnHost=select,.*\n','',src)
 src=src.replace(', ${cdnHost}','')
 # feed/homepage: CDN optimize off (breaks homepage loading), playurl only
 src='\n'.join(l.replace('${optimizeCdn}','optimizeCdn:false') if 'feed' in l and 'bilibili.json' in l else l for l in src.split('\n')).replace('${cdnHost}, ','')
-for _f in ['bilibili.protobuf.response.js','bilibili.protobuf.request.js','bilibili.json.js']:
+for _f in ['bilibili.protobuf.response.js','bilibili.protobuf.request.js']:
     src=src.replace('https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/'+_f,'https://raw.githubusercontent.com/674070168/loon-/main/scripts/'+_f)
 rules="""DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
 DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
