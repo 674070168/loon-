@@ -1,10 +1,10 @@
 import re,sys
 src=open(sys.argv[1],encoding='utf-8').read()
-# 1. optimizeCdn default on
-src=src.replace('optimizeCdn=switch,false,tag=优化CDN','optimizeCdn=switch,true,tag=优化CDN（国内）')
-# 2. cdnHost domestic options first, expand
-src=re.sub(r'cdnHost=select,.*', 'cdnHost=select,"upos-sz-mirrorcos.bilivideo.com","upos-sz-mirrorali.bilivideo.com","upos-sz-mirrorhwo1.bilivideo.com","upos-sz-mirrorcoso1.bilivideo.com","upos-sz-mirroralio1.bilivideo.com","upos-sz-mirror14b.bilivideo.com",tag=国内CDN,desc=腾讯云/阿里云/华为云/备用/自建', src)
-# 3. PCDN reject rules after DEST-PORT lines
+src=src.replace('optimizeCdn=switch,false,tag=优化CDN','optimizeCdn=switch,true,tag=优化CDN（国内自动）')
+src=re.sub(r'cdnHost=select,.*\n','',src)
+src=src.replace(', ${cdnHost}','').replace('${cdnHost}, ','')
+for _f in ['bilibili.protobuf.response.js','bilibili.protobuf.request.js','bilibili.json.js']:
+    src=src.replace('https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/'+_f,'https://raw.githubusercontent.com/674070168/loon-/main/scripts/'+_f)
 rules="""DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
 DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
 DOMAIN-SUFFIX,szbdyd.com,REJECT
