@@ -5,12 +5,23 @@ try:
 except Exception:
     NOW=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
 src=open(sys.argv[1],encoding='utf-8').read()
-src=src.replace('optimizeCdn=switch,false,tag=优化CDN','btr=switch,true,tag=BTR多线程下载')
-src=re.sub(r'cdnHost=select,.*\n','',src)
-src=src.replace(', ${cdnHost}','')
-# feed/homepage: CDN optimize off (breaks homepage loading), playurl only
-src='\n'.join(l for l in src.split('\n') if 'bilibili.cdn' not in l)
-src=src.replace(', ${optimizeCdn}','').replace('${optimizeCdn}, ','')
+
+# Author CDN rewrite (kokoryh optimizeCdn) restored, domestic only, on by
+# default: it rewrites playurl base_url/backup_url away from PCDN/mcdn relays
+# to a domestic mirror before the app downloads, so requests land on
+# *.bilivideo.com/upgcxcode/ where the BTR script can chunk them.
+# cdnHost is fixed to a single domestic node (ali, fastest of the author's
+# cos/ali pair in ou's measurements) -- no manual CDN selection; BTR does
+# the actual fastest-node scheduling across its 15 domestic hosts.
+assert 'optimizeCdn=switch,false,tag=优化CDN' in src
+src=src.replace('optimizeCdn=switch,false,tag=优化CDN','optimizeCdn=switch,true,tag=优化CDN（国内）')
+assert re.search(r'cdnHost=select,.*\n',src)
+src=re.sub(r'cdnHost=select,.*\n',
+    'cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=国内CDN节点（自动）,desc=固定阿里云国内节点，配合BTR多线程自动选最快，无需手动选择\n'
+    'btr=switch,true,tag=BTR多线程下载\n',src,count=1)
+# Author script lines keep ${optimizeCdn}/${cdnHost} (incl. bilibili.cdn);
+# dist scripts stay on upstream kokoryh URLs.
+
 rules="""DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
 DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
 DOMAIN-SUFFIX,szbdyd.com,REJECT
@@ -18,11 +29,16 @@ DOMAIN-SUFFIX,mountaintoys.cn,REJECT
 DOMAIN-KEYWORD,pcdn,REJECT
 """
 if 'mcdn.bilivideo.cn,REJECT' not in src:
+    assert 'DEST-PORT,9102,REJECT-NO-DROP\n' in src
     src=src.replace('DEST-PORT,9102,REJECT-NO-DROP\n','DEST-PORT,9102,REJECT-NO-DROP\n'+rules)
 src=re.sub(r'#!date=.*','#!date='+NOW.strftime('%Y-%m-%d %H:%M'),src)
-btr_line='request if ${url} ~= /^https:\\/\\/[^/]+\\.bilivideo\\.com\\/upgcxcode\\// then script("https://raw.githubusercontent.com/674070168/loon-/main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="bilibili.btr"\n'
-src=src.replace('[MitM]', btr_line+'\n[MitM]')
-src=src.replace('hostname = ', 'hostname = *.bilivideo.com, ')
+# BTR request script: must sit inside [Script], before [MitM]. https? because
+# the author rewrite emits http:// mirror URLs; BTR fetches chunks over https.
+btr_line='request if ${url} ~= /^https?:\\/\\/[^/]+\\.bilivideo\\.com\\/upgcxcode\\// then script("https://raw.githubusercontent.com/674070168/loon-/main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="bilibili.btr"\n'
+assert '[MitM]' in src and 'bilibili.btr' not in src
+src=src.replace('[MitM]', btr_line+'\n[MitM]',1)
+assert 'hostname = ' in src
+src=src.replace('hostname = ', 'hostname = *.bilivideo.com, ',1)
 src=re.sub(r'#!name=.*','#!name=哔哩哔哩增强（国内CDN版）（更新 '+NOW.strftime('%Y-%m-%d %H:%M')+'）',src,count=1)
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('patched',len(src))
