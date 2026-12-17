@@ -17,6 +17,6 @@ if 'mcdn.bilivideo.cn,REJECT' not in src:
 src=re.sub(r'#!date=.*','#!date='+datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),src)
 btr_line='request if ${url} ~= /^https:\\/\\/[^/]+\\.bilivideo\\.com\\/upgcxcode\\// then script("https://raw.githubusercontent.com/674070168/loon-/main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="bilibili.btr"\n'
 src=src.replace('hostname = ', btr_line+'hostname = *.bilivideo.com, ')
-src=src.replace('#!name=哔哩哔哩增强','#!name=哔哩哔哩增强（国内CDN版）')
+src=re.sub(r'#!name=.*','#!name=哔哩哔哩增强（国内CDN版）（更新 '+datetime.datetime.now().strftime('%Y-%m-%d %H:%M')+'）',src,count=1)
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('patched',len(src))
