@@ -1,4 +1,4 @@
-import re,sys
+import re,sys,datetime
 src=open(sys.argv[1],encoding='utf-8').read()
 src=src.replace('optimizeCdn=switch,false,tag=优化CDN','optimizeCdn=switch,true,tag=优化CDN（国内自动）')
 src=re.sub(r'cdnHost=select,.*\n','',src)
@@ -13,6 +13,7 @@ DOMAIN-KEYWORD,pcdn,REJECT
 """
 if 'mcdn.bilivideo.cn,REJECT' not in src:
     src=src.replace('DEST-PORT,9102,REJECT-NO-DROP\n','DEST-PORT,9102,REJECT-NO-DROP\n'+rules)
+src=re.sub(r'#!date=.*','#!date='+datetime.date.today().isoformat(),src)
 src=src.replace('#!name=哔哩哔哩增强','#!name=哔哩哔哩增强（国内CDN版）')
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('patched',len(src))
