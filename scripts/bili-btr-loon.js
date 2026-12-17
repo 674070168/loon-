@@ -52,11 +52,23 @@
     if (!(total >= MIN_CHUNK) || total > MAX_TOTAL) return passThrough();
     // Relay (mcdn/PCDN) signed URLs only work on relays; ordinary nodes refuse
     // them. Leave those requests to the app (BTR cdn-resolver isRelayUrl).
+    // Exception: os=mcdn on an ordinary bilivideo host is the author CDN
+    // rewrite's output (host swapped to a mirror, signed query kept verbatim
+    // because os is inside uparams/upsig). That donor must be chunked, not
+    // passed through -- passing it through lets the mirror 302 the player
+    // back to a PCDN relay (ou device log 2026-12-18: IP:8000 DIRECT, no
+    // bilibili.btr run record). Chunk fetches keep the query untouched and
+    // only swap the host, same as the author rewrite itself.
     var hostMatch = /^https?:\/\/([^\/]+)(\/[^?]*)(?:\?(.*))?$/.exec(url);
     if (!hostMatch) return passThrough();
     var origHost = hostMatch[1].toLowerCase();
-    if (/(^|\.)mcdn\./.test(origHost) || /^\/v1\/resource\//.test(hostMatch[2]) ||
-        /(^|&)os=mcdn(&|$)/i.test(hostMatch[3] || "")) return passThrough();
+    var isRelayHost = /(^|\.)mcdn\./.test(origHost) ||
+      /^\/v1\/resource\//.test(hostMatch[2]);
+    var isOrdinaryHost = /^(?:upos|proxy)-[^\/]+\.bilivideo\.com$/.test(origHost) &&
+      /^\/upgcxcode\//.test(hostMatch[2]);
+    if (isRelayHost) return passThrough();
+    if (/(^|&)os=mcdn(&|$)/i.test(hostMatch[3] || "") && !isOrdinaryHost)
+      return passThrough();
 
     var stats = loadStats();
     var now = Date.now();
