@@ -8,7 +8,7 @@ for fn in sys.argv[1:]:
     def repl(m):
         v,b=m.group(2),m.group(3)
         code=(f'try{{let __u=new URL({v});if(__u.pathname.startsWith("/upgcxcode/"))'
-              f'{HOSTS}.forEach(__h=>{{let __x=new URL({v});__x.protocol="http:";__x.port="";__x.host=__h;'
+              f'{HOSTS}.forEach(__h=>{{let __x=new URL({v});__x.protocol="https:";__x.port="";__x.host=__h;'
               f'if(__x.href!=={v}&&!{b}.includes(__x.href)){b}.push(__x.href)}})}}catch(__e){{}}')
         return m.group(1)+code+m.group(4)
     s2,n=pat.subn(repl,s,count=1)
