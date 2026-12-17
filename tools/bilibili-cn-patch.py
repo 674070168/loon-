@@ -2,7 +2,9 @@ import re,sys,datetime
 src=open(sys.argv[1],encoding='utf-8').read()
 src=src.replace('optimizeCdn=switch,false,tag=优化CDN','optimizeCdn=switch,true,tag=优化CDN（国内自动）')
 src=re.sub(r'cdnHost=select,.*\n','',src)
-src=src.replace(', ${cdnHost}','').replace('${cdnHost}, ','')
+src=src.replace(', ${cdnHost}','')
+# feed/homepage: CDN optimize off (breaks homepage loading), playurl only
+src='\n'.join(l.replace('${optimizeCdn}','optimizeCdn:false') if 'feed/index' in l else l for l in src.split('\n')).replace('${cdnHost}, ','')
 for _f in ['bilibili.protobuf.response.js','bilibili.protobuf.request.js','bilibili.json.js']:
     src=src.replace('https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/'+_f,'https://raw.githubusercontent.com/674070168/loon-/main/scripts/'+_f)
 rules="""DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
