@@ -8,7 +8,8 @@
 // across up to 8 candidate nodes in speed order, strict 206 Content-Range
 // validation, node speed EMA (0.65/0.35) with 90s measurement TTL, exponential
 // failure backoff + ban after repeated empty failures, relay (mcdn) URLs left
-// alone. Environment limits: no streaming (whole range returned via $done),
+// alone. http:// mirror URLs from the author CDN rewrite are accepted and
+// chunk-fetched over https. Environment limits: no streaming (whole range returned via $done),
 // no abort (hedge losers finish in background, results ignored), no partial
 // resume ($httpClient delivers complete bodies only), no cross-request byte
 // cache; node health is persisted via $persistentStore instead.
@@ -51,7 +52,7 @@
     if (!(total >= MIN_CHUNK) || total > MAX_TOTAL) return passThrough();
     // Relay (mcdn/PCDN) signed URLs only work on relays; ordinary nodes refuse
     // them. Leave those requests to the app (BTR cdn-resolver isRelayUrl).
-    var hostMatch = /^https:\/\/([^\/]+)(\/[^?]*)(?:\?(.*))?$/.exec(url);
+    var hostMatch = /^https?:\/\/([^\/]+)(\/[^?]*)(?:\?(.*))?$/.exec(url);
     if (!hostMatch) return passThrough();
     var origHost = hostMatch[1].toLowerCase();
     if (/(^|\.)mcdn\./.test(origHost) || /^\/v1\/resource\//.test(hostMatch[2]) ||
@@ -176,7 +177,7 @@
         if (ua) reqHeaders["User-Agent"] = ua;
         try {
           $httpClient.get({
-            url: url.replace(/^https:\/\/[^\/]+/, "https://" + host),
+            url: url.replace(/^https?:\/\/[^\/]+/, "https://" + host),
             headers: reqHeaders, "binary-mode": true,
             timeout: Math.max(1, Math.min(ATTEMPT_TIMEOUT_MS, remainMs)) / 1000
           }, function (err, resp, data) {
