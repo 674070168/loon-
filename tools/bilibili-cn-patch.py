@@ -27,10 +27,30 @@ DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
 DOMAIN-SUFFIX,szbdyd.com,REJECT
 DOMAIN-SUFFIX,mountaintoys.cn,REJECT
 DOMAIN-KEYWORD,pcdn,REJECT
+DEST-PORT,8000,REJECT-NO-DROP
+DEST-PORT,8082,REJECT-NO-DROP
 """
+# PCDN relays are reached by raw IP:8000 (ou device log 2026-12-18: two
+# IP:8000 DIRECT connections carried the video while every author script
+# ran and bilibili.btr never fired), so domain REJECTs cannot stop them.
+# The author already REJECT-NO-DROPs the P2P ports 4480/4483/9102; extend
+# that to the mcdn relay ports 8000/8082 so the player falls back to the
+# rewritten mirror/backup URLs instead of the relay. Trade-off: any other
+# app using TCP 8000/8082 is also refused while this plugin is on.
 if 'mcdn.bilivideo.cn,REJECT' not in src:
     assert 'DEST-PORT,9102,REJECT-NO-DROP\n' in src
     src=src.replace('DEST-PORT,9102,REJECT-NO-DROP\n','DEST-PORT,9102,REJECT-NO-DROP\n'+rules)
+
+# The author rewrite emits http:// mirror URLs (replaceHost forces http and
+# keeps the query, incl. os=mcdn). Plain-http requests may not trigger the
+# BTR request script in Egern (no bilibili.btr run record on device), and
+# the mirror can 302 an os=mcdn http request back to a PCDN relay. Redirect
+# http upgcxcode on bilivideo hosts to https up front so the request lands
+# in MITM + BTR script territory; the signed query is preserved verbatim
+# (os is inside uparams/upsig, so it must not be edited).
+https_redirect='request if ${url} ~= /^http:\\/\\/((?:upos|proxy)-[^\\/]+\\.bilivideo\\.com\\/upgcxcode\\/.*)$/ as biliHttps then redirect(302, "https://${biliHttps.1}")\n'
+assert '[Rewrite]\n' in src and 'biliHttps' not in src
+src=src.replace('[Rewrite]\n','[Rewrite]\n'+https_redirect,1)
 src=re.sub(r'#!date=.*','#!date='+NOW.strftime('%Y-%m-%d %H:%M'),src)
 # BTR request script: must sit inside [Script], before [MitM]. https? because
 # the author rewrite emits http:// mirror URLs; BTR fetches chunks over https.
