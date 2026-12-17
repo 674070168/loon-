@@ -1,5 +1,5 @@
 // BTR multi-thread for Loon/Egern-compat runtime
-const HOSTS=["upos-tf-all-hw.bilivideo.com", "upos-tf-all-tx.bilivideo.com", "upos-sz-mirrorhwb.bilivideo.com", "upos-sz-mirroralio1.bilivideo.com", "upos-sz-mirrorcos.bilivideo.com", "upos-sz-mirror08ct.bilivideo.com"];
+const HOSTS=["upos-tf-all-hw.bilivideo.com", "upos-tf-all-tx.bilivideo.com", "upos-sz-mirrorhwb.bilivideo.com", "upos-sz-mirror08ct.bilivideo.com", "upos-sz-mirrorcos.bilivideo.com", "upos-sz-mirrorali.bilivideo.com", "upos-sz-mirrorhwo1.bilivideo.com", "upos-sz-mirrorcoso1.bilivideo.com", "upos-sz-mirroralio1.bilivideo.com", "upos-sz-mirror14b.bilivideo.com"];
 const CHUNK=512*1024;
 (function(){
   const url=$request.url;
