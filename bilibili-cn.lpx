@@ -1,4 +1,4 @@
-#!name=哔哩哔哩增强（国内CDN版）（更新 2026-12-18 01:40）
+#!name=哔哩哔哩增强（国内CDN版）（更新 2026-12-18 02:05）
 #!desc=拜托，没有广告的哔哩哔哩真的超酷的
 #!openUrl=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
 #!homepage=https://github.com/kokoryh/Sparkle/blob/master/src/script/bilibili/README.md
@@ -7,7 +7,7 @@
 #!system_version=15
 #!loon_version=3.5.1(992)
 #!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png
-#!date=2026-12-18 01:40
+#!date=2026-12-18 02:05
 
 [Argument]
 displayUpList=select,"show","hide","auto",tag=动态最常访问,desc=show: 显示；hide: 隐藏；auto: 仅当列表中存在直播状态时显示
@@ -36,8 +36,11 @@ DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
 DOMAIN-SUFFIX,szbdyd.com,REJECT
 DOMAIN-SUFFIX,mountaintoys.cn,REJECT
 DOMAIN-KEYWORD,pcdn,REJECT
+DEST-PORT,8000,REJECT-NO-DROP
+DEST-PORT,8082,REJECT-NO-DROP
 
 [Rewrite]
+request if ${url} ~= /^http:\/\/((?:upos|proxy)-[^\/]+\.bilivideo\.com\/upgcxcode\/.*)$/ as biliHttps then redirect(302, "https://${biliHttps.1}")
 request if ${url} ~= /^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\?/ then reject_dict(200)
 request if ${url} ~= /^https:\/\/line3-h5-mobile-api\.biligame\.com\/game\/live\/large_card_material\?/ then reject_dict(200)
 
