@@ -14,7 +14,7 @@ DOMAIN-KEYWORD,pcdn,REJECT
 """
 if 'mcdn.bilivideo.cn,REJECT' not in src:
     src=src.replace('DEST-PORT,9102,REJECT-NO-DROP\n','DEST-PORT,9102,REJECT-NO-DROP\n'+rules)
-src=re.sub(r'#!date=.*','#!date='+datetime.date.today().isoformat(),src)
+src=re.sub(r'#!date=.*','#!date='+datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),src)
 btr_line='request if ${url} ~= /^https:\\/\\/[^/]+\\.bilivideo\\.com\\/upgcxcode\\// then script("https://raw.githubusercontent.com/674070168/loon-/main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="bilibili.btr"\n'
 src=src.replace('hostname = ', btr_line+'hostname = *.bilivideo.com, ')
 src=src.replace('#!name=哔哩哔哩增强','#!name=哔哩哔哩增强（国内CDN版）')
