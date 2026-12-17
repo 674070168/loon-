@@ -1,6 +1,6 @@
-name: "哔哩哔哩BTR多线程"
-date: "2026-12-17 19:51"
-description: "视频分块多节点并行下载，自动测速选快节点（更新 2026-12-17 19:51）"
+name: "哔哩哔哩BTR多线程（更新 2026-12-17 20:08）"
+date: "2026-12-17 20:08"
+description: "视频分块多节点并行下载，自动测速选快节点（更新 2026-12-17 20:08）"
 author: "大肥鱼"
 icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
 
