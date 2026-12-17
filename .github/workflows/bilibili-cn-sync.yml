@@ -1,0 +1,22 @@
+name: Sync bilibili-cn
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch upstream and patch
+        run: |
+          curl -sL "https://raw.githubusercontent.com/kokoryh/Sparkle/master/release/loon/plugin/bilibili.lpx" -o /tmp/bilibili.lpx
+          python3 tools/bilibili-cn-patch.py /tmp/bilibili.lpx bilibili-cn.lpx
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add bilibili-cn.lpx
+          git diff --cached --quiet || git commit -m "sync bilibili-cn from upstream" && git push
