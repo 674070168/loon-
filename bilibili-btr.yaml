@@ -1,0 +1,16 @@
+name: "哔哩哔哩BTR多线程"
+description: "视频分块多节点并行下载，自动测速选快节点"
+author: "大肥鱼"
+icon: "https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Bilibili.png"
+
+scriptings:
+  - http_request:
+      name: "BTR多线程下载"
+      match: '^https://[^/]+\.bilivideo\.com/upgcxcode/'
+      script_url: "https://raw.githubusercontent.com/674070168/loon-/main/scripts/bili-btr.js"
+      timeout: 30
+      update_interval: 86400
+
+mitm:
+  hostnames:
+    - "*.bilivideo.com"
