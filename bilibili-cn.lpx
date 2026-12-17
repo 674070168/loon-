@@ -17,7 +17,7 @@ bsb=switch,true,tag=空降助手
 bsbHost=input,"bsb.prts.cc",tag=空降助手域名
 bsbPolicy=input,"DIRECT",tag=空降助手策略,desc=默认直连，建议配置为代理策略
 optimizeCdn=switch,true,tag=优化CDN（国内）
-cdnHost=select,"upos-sz-mirrorcos.bilivideo.com","upos-sz-mirrorali.bilivideo.com","upos-sz-mirrorhwo1.bilivideo.com","upos-sz-mirrorcoso1.bilivideo.com","upos-sz-mirroralio1.bilivideo.com","upos-sz-mirror14b.bilivideo.com",tag=国内CDN,desc=cos: 腾讯云；ali: 阿里云；hwo1: 华为云；coso1/alio1: 腾讯/阿里备用；14b: B站自建
+cdnHost=select,"upos-sz-mirrorcos.bilivideo.com","upos-sz-mirrorali.bilivideo.com","upos-sz-mirrorhwo1.bilivideo.com","upos-sz-mirrorcoso1.bilivideo.com","upos-sz-mirroralio1.bilivideo.com","upos-sz-mirror14b.bilivideo.com",tag=国内CDN,desc=腾讯云/阿里云/华为云/备用/自建
 logLevel=select,"error","warn","info","debug","off",tag=日志等级
 
 [Rule]
