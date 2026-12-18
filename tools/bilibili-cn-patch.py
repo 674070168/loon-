@@ -19,8 +19,13 @@ assert re.search(r'cdnHost=select,.*\n',src)
 src=re.sub(r'cdnHost=select,.*\n',
     'cdnHost=select,"upos-sz-mirrorali.bilivideo.com",tag=国内CDN节点（自动）,desc=固定阿里云国内节点，配合BTR多线程自动选最快，无需手动选择\n'
     'btr=switch,true,tag=BTR多线程下载\n',src,count=1)
-# Author script lines keep ${optimizeCdn}/${cdnHost} (incl. bilibili.cdn);
-# dist scripts stay on upstream kokoryh URLs.
+# Author script lines keep ${optimizeCdn}/${cdnHost} (incl. bilibili.cdn).
+# Script URLs go through jsDelivr CDN mirror (ou 2026-12-18: plugin on ->
+# app.bilibili.com feed/tab/fingerprint connection timeout, plugin off ->
+# fine; Egern fetching raw.githubusercontent.com scripts stalls the MITM
+# response). jsDelivr serves the same upstream files.
+src=src.replace('https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/',
+                'https://cdn.jsdelivr.net/gh/kokoryh/Sparkle@master/dist/')
 
 rules="""DOMAIN-SUFFIX,mcdn.bilivideo.cn,REJECT
 DOMAIN-SUFFIX,mcdn.bilivideo.com,REJECT
@@ -54,7 +59,7 @@ src=src.replace('[Rewrite]\n','[Rewrite]\n'+https_redirect,1)
 src=re.sub(r'#!date=.*','#!date='+NOW.strftime('%Y-%m-%d %H:%M'),src)
 # BTR request script: must sit inside [Script], before [MitM]. https? because
 # the author rewrite emits http:// mirror URLs; BTR fetches chunks over https.
-btr_line='request if ${url} ~= /^https?:\\/\\/[^/]+\\.bilivideo\\.com\\/upgcxcode\\// then script("https://raw.githubusercontent.com/674070168/loon-/main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="bilibili.btr"\n'
+btr_line='request if ${url} ~= /^https?:\\/\\/[^/]+\\.bilivideo\\.com\\/upgcxcode\\// then script("https://cdn.jsdelivr.net/gh/95Virgo/loon-@main/scripts/bili-btr-loon.js") with timeout=30, enable=${btr}, tag="bilibili.btr"\n'
 assert '[MitM]' in src and 'bilibili.btr' not in src
 src=src.replace('[MitM]', btr_line+'\n[MitM]',1)
 assert 'hostname = ' in src
