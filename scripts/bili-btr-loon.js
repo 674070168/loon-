@@ -23,7 +23,7 @@
   var SPEED_SAMPLE_MIN = 48 * 1024;
   var MEASUREMENT_TTL_MS = 90000;
   var ATTEMPT_TIMEOUT_MS = 15000;
-  var DEADLINE_MS = 8000;               // ou 2026-12-18: buffering 0KB/s while pieces trickled; fail fast to pass-through instead of holding the player
+  var DEADLINE_MS = 24000;              // script timeout is 30s; leave room to pass through
   var MAX_TOTAL = 64 * 1024 * 1024;     // memory guard: parts + assembled copy
   var MAX_CANDIDATES = 8;
   // Domestic nodes: ou's measured set + BTR mainland list, deduplicated.
