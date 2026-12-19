@@ -33,6 +33,17 @@ const $task = {
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
 */
 
+
+// 获取 CK 开关（插件参数 enableCK，默认开；关掉后不再捕获更新 CK，cron 打卡照常）
+const PDD_CAPTURE_ENABLED = (() => {
+  try {
+    const a = typeof $argument !== "undefined" ? $argument : null;
+    if (a === null || a === undefined || a === "") return true;
+    if (typeof a === "object") return a.enableCK !== false && a.enableCK !== "false" && a.enableCK !== 0;
+    return !/(^|&)enableCK=(false|0)($|&)/.test(String(a));
+  } catch (e) { return true; }
+})();
+
 const PDD_NAME = "拼多多打卡";
 const PDD_STATE_KEY = "pdd_qx_state_v1";
 const PDD_API_BASE = "https://m.pinduoduo.net/proxy/api/api";
@@ -421,12 +432,14 @@ function pddToday() {
 
 const pddIsRequest = typeof $request !== "undefined" && $request !== null;
 
-if (pddIsRequest) {
+if (pddIsRequest && PDD_CAPTURE_ENABLED) {
     try {
         pddCaptureRequest($request);
     } catch (e) {
         pddLog("hook 异常：" + pddError(e));
     }
+    $done({});
+} else if (pddIsRequest) {
     $done({});
 } else {
     pddCron().catch(e => {
